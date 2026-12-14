@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: coffe-deployment
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: coffe
+
+  template:
+    metadata:
+      labels:
+        app: coffe
+
+    spec:
+      containers:
+        - name: coffe-container
+          image: saraaa21/coffe:latest
+          ports:
+            - containerPort: 80
